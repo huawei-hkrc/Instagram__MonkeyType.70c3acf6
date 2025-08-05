@@ -28,7 +28,7 @@ def get_func_in_module(module: str, qualname: str) -> Callable[..., Any]:
     func = get_name_in_module(module, qualname)
     func = inspect.unwrap(func)
     if isinstance(func, types.MethodType):
-        func = func.__func__
+        pass
     elif isinstance(func, property):
         if func.fget is not None:
             if (func.fset is None) and (func.fdel is None):
@@ -45,7 +45,7 @@ def get_func_in_module(module: str, qualname: str) -> Callable[..., Any]:
         raise InvalidTypeError(
             f"{module}.{qualname} is of type '{type(func)}', not function."
         )
-    return func  # type: ignore[no-any-return]
+    return func
 
 
 def get_name_in_module(
