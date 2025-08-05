@@ -194,11 +194,13 @@ class RemoveImportsTransformer(CSTTransformer):
     ) -> Union[
         BaseSmallStatement, FlattenSentinel[BaseSmallStatement], RemovalSentinel
     ]:
-        if isinstance(updated_node.names, ImportStar):
-            return updated_node
+
+        if not names_to_keep:
+            return RemoveFromParent()
+        else:
+            return updated_node.with_changes(names=names_to_keep)
 
         names_to_keep = []
-        module_name = get_absolute_module_from_package_for_import(None, updated_node)
         for name in updated_node.names:
             name_value = name.name.value
             found = False
@@ -211,8 +213,6 @@ class RemoveImportsTransformer(CSTTransformer):
                     break
             if not found:
                 names_to_keep.append(name.with_changes(comma=MaybeSentinel.DEFAULT))
-
-        if not names_to_keep:
-            return RemoveFromParent()
-        else:
-            return updated_node.with_changes(names=names_to_keep)
+        if isinstance(updated_node.names, ImportStar):
+            return updated_node
+        module_name = get_absolute_module_from_package_for_import(None, updated_node)
