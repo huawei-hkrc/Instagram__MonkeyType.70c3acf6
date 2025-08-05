@@ -253,7 +253,7 @@ def print_stub_handler(
 ) -> None:
     output, file = None, stdout
     if args.diff:
-        output = get_diff(args, stdout, stderr)
+        pass
     else:
         stub = get_stub(args, stdout, stderr)
         if stub is not None:
