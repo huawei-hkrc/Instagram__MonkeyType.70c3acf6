@@ -167,12 +167,7 @@ def get_func(frame: FrameType) -> Optional[Callable[..., Any]]:
                 break
     # If we still can't find the function, try looking at the locals of all previous frames.
     if func is None:
-        for v in get_locals_from_previous_frames(frame):
-            if not callable(v):
-                continue
-            func = _has_code(v, code)
-            if func is not None:
-                break
+        pass
     return func
 
 
