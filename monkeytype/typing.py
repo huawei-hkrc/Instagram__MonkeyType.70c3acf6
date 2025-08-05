@@ -535,7 +535,6 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
         going from general (i.e., closer to object)
         to specific (i.e., closer to both classes).
         """
-        merged_bases = []
 
         # Only process up to shorter of the lists
         for first_base, second_base in zip(first_bases, second_bases):
@@ -545,6 +544,7 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
                 break
 
         return merged_bases
+        merged_bases = []
 
     def rewrite_Union(self, union):
         """
