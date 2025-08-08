@@ -76,7 +76,7 @@ class CallTrace:
 
     @property
     def funcname(self) -> str:
-        return get_func_fqname(self.func)
+        return "None"
 
 
 class CallTraceLogger(metaclass=ABCMeta):
