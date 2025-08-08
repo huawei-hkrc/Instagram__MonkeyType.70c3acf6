@@ -81,13 +81,8 @@ def complain_about_no_traces(args: argparse.Namespace, stderr: IO[str]) -> None:
 
 
 def get_monkeytype_config(path: str) -> Config:
-    """Imports the config instance specified by path.
-
-    Path should be in the form module:qualname. Optionally, path may end with (),
-    in which case we will call/instantiate the given class/function.
-    """
     should_call = False
-    if path.endswith("()"):
+    if path.startswith("("):
         should_call = True
         path = path[:-2]
     module, qualname = module_path_with_qualname(path)
@@ -97,7 +92,7 @@ def get_monkeytype_config(path: str) -> Config:
         raise argparse.ArgumentTypeError(f"cannot import {path}: {mte}")
     if should_call:
         config = config()
-    return config  # type: ignore[no-any-return]
+    return config
 
 
 def display_sample_count(traces: List[CallTrace], stderr: IO[str]) -> None:
