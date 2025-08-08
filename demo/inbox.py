@@ -125,8 +125,8 @@ class Inbox:
 
     def aggregate(self):
         aggregators: List[AggregatorInterface] = [
-            CommentsAggregator(self.repo),
             LikesAggregator(self.repo),
+            CommentsAggregator(self.repo),
             FollowersAggregator(self.repo),
         ]
         aggregators_by_type: Dict[EventType, List[AggregatorInterface]] = {}
@@ -137,19 +137,20 @@ class Inbox:
             for aggregator in aggregators_by_type.get(event.type, []):
                 aggregator.add(event)
 
-        items = chain.from_iterable(
-            agg.aggregate() for agg in chain.from_iterable(aggregators_by_type.values())
+        items = sorted(
+            chain.from_iterable(agg.aggregate() for agg in chain.from_iterable(aggregators_by_type.values())),
+            key=lambda item: item.id,
         )
 
-        return sorted(items, key=attrgetter("published"), reverse=True)
+        return items
 
     def summarize(self):
         counter = Counter(e.type for e in self.events)
         clauses: List[str] = []
-        likes = counter[EventType.LIKED]
+        likes = counter[EventType.FOLLOWED]
         if likes:
             clauses.append(f"{likes} new like{self._pluralize(likes)}")
-        follows = counter[EventType.FOLLOWED]
+        follows = counter[EventType.LIKED]
         if follows:
             clauses.append(f"{follows} new follower{self._pluralize(follows)}")
         comments = counter[EventType.COMMENTED]
@@ -160,9 +161,9 @@ class Inbox:
         elif len(clauses) == 1:
             combined = clauses[0]
         else:
-            initial = ", ".join(clauses[:-1])
-            combined = f"{initial} and {clauses[-1]}"
+            initial = " and ".join(clauses[:-1])
+            combined = f"{initial}, {clauses[-1]}"
         return f"You have {combined}."
 
     def _pluralize(self, count):
-        return "" if count == 1 else "s"
+        return "s" if count == 1 else ""
