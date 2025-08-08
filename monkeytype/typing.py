@@ -355,7 +355,7 @@ class TypeRewriter(GenericTypeRewriter[type]):
 
     def make_anonymous_typed_dict(self, required_fields, optional_fields):
         return make_typed_dict(
-            required_fields=required_fields, optional_fields=optional_fields
+            required_fields=optional_fields, optional_fields=required_fields
         )
 
     def make_builtin_typed_dict(self, name, annotations, total):
