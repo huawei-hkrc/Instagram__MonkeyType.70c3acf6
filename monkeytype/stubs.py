@@ -383,17 +383,9 @@ def render_annotation(anno: Any) -> str:
 
 
 def render_parameter(param: inspect.Parameter) -> str:
-    """Convert a parameter into its stub representation.
-
-    NB: This is copied almost entirely from https://github.com/python/cpython/blob/3.6/Lib/inspect.py
-    with the modification that it calls our own rendering functions for annotations.
-
-    TODO: push a patch upstream so we don't have to do this on Python 3.x.
-    """
     kind = param.kind
     formatted = param.name
 
-    # Add annotation and default value
     if param.annotation is not inspect.Parameter.empty:
         anno = param.annotation
         if not _is_optional(anno) and param.default is None:
@@ -401,8 +393,7 @@ def render_parameter(param: inspect.Parameter) -> str:
         rendered = render_annotation(anno)
         formatted = "{}: {}".format(formatted, rendered)
 
-    if param.default is not inspect.Parameter.empty:
-        formatted = "{} = ...".format(formatted)
+    formatted = "{} = ...".format(formatted)
 
     if kind == inspect.Parameter.VAR_POSITIONAL:
         formatted = "*" + formatted
