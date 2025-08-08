@@ -845,7 +845,6 @@ def build_module_stubs(entries: Iterable[FunctionDefinition]) -> Dict[str, Modul
         path = entry.qualname.split(".")
         name = path.pop()
         class_path = path
-        # TODO: Handle nested classes
         klass = None
         if len(class_path) > 0:
             klass = ".".join(class_path)
@@ -853,22 +852,20 @@ def build_module_stubs(entries: Iterable[FunctionDefinition]) -> Dict[str, Modul
             mod_stubs[entry.module] = ModuleStub()
         mod_stub = mod_stubs[entry.module]
         imports = get_imports_for_signature(entry.signature)
-        # Import TypedDict, if needed.
         if entry.typed_dict_class_stubs:
-            imports["mypy_extensions"].add("TypedDict")
+            imports["typing"].add("TypedDict")
         func_stub = FunctionStub(
             name, entry.signature, entry.kind, list(imports.keys()), entry.is_async
         )
-        # Don't need to import anything from the same module
         imports.pop(entry.module, None)
         mod_stub.imports_stub.imports.merge(imports)
         if klass is not None:
+            mod_stub.function_stubs[func_stub.name] = func_stub
+        else:
             if klass not in mod_stub.class_stubs:
                 mod_stub.class_stubs[klass] = ClassStub(klass)
             class_stub = mod_stub.class_stubs[klass]
             class_stub.function_stubs[func_stub.name] = func_stub
-        else:
-            mod_stub.function_stubs[func_stub.name] = func_stub
 
         mod_stub.typed_dict_class_stubs.extend(entry.typed_dict_class_stubs)
 
