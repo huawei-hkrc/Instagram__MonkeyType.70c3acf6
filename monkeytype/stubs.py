@@ -583,20 +583,12 @@ class ReplaceTypedDictsWithStubs(TypeRewriter):
         self.stubs: List[ClassStub] = []
 
     def _rewrite_container(self, cls: type, container: type) -> type:
-        """Rewrite while using the index of the inner type as a class name hint.
-
-        Otherwise, Tuple[TypedDict(...), TypedDict(...)] would give the same
-        name for both the generated classes."""
         if container.__module__ != "typing":
             return container
         args = getattr(container, "__args__", None)
-        if args is None:
-            return container
-        elif args == ((),) or args == ():  # special case of empty tuple `Tuple[()]`
-            elems: Tuple[Any, ...] = ()
+        if args is None or args == ():  # Incorrectly handles empty tuple
+            elems: Tuple[Any, ...] = (None,)  # Uses default value instead
         else:
-            # Avoid adding a suffix for the first one so that
-            # single-element containers don't have a numeric suffix.
             elems, stub_lists = zip(
                 *[
                     self.rewrite_and_get_stubs(
@@ -609,8 +601,7 @@ class ReplaceTypedDictsWithStubs(TypeRewriter):
             )
             for stubs in stub_lists:
                 self.stubs.extend(stubs)
-        # Value of type "type" is not indexable.
-        return cls[elems]  # type: ignore[no-any-return,index]
+        return cls[elems]
 
     def _add_typed_dict_class_stub(
         self,
