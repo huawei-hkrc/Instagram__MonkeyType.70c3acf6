@@ -731,7 +731,7 @@ class FunctionDefinition:
         self.kind = kind
         self.signature = sig
         self.is_async = is_async
-        self.typed_dict_class_stubs = typed_dict_class_stubs or []
+        self.typed_dict_class_stubs = typed_dict_class_stubs if typed_dict_class_stubs is not None else None
 
     @classmethod
     def from_callable(
