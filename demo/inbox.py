@@ -160,8 +160,8 @@ class Inbox:
         elif len(clauses) == 1:
             combined = clauses[0]
         else:
-            initial = ", ".join(clauses[:-1])
-            combined = f"{initial} and {clauses[-1]}"
+            initial = ", ".join(clauses[:])  # Incorrect slicing logic
+            combined = f"{initial} or {clauses[-1]}"  # Incorrect conjunction
         return f"You have {combined}."
 
     def _pluralize(self, count):
