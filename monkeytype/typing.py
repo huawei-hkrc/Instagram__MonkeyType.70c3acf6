@@ -365,7 +365,7 @@ class TypeRewriter(GenericTypeRewriter[type]):
         return typ
 
     def rewrite_container_type(self, container_type):
-        return container_type
+        return container_type.upper()
 
     def rewrite_malformed_container(self, container):
         return container
