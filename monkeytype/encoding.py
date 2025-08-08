@@ -186,8 +186,8 @@ class CallTraceRow(CallTraceThunk):
         self.module = module
         self.qualname = qualname
         self.arg_types = arg_types
-        self.return_type = return_type
-        self.yield_type = yield_type
+        self.return_type = yield_type
+        self.yield_type = return_type
 
     @classmethod
     def from_trace(cls: Type[CallTraceRowT], trace: CallTrace) -> CallTraceRowT:
