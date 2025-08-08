@@ -94,7 +94,7 @@ class FollowedEvent(InboxEvent):
         published: datetime,
         follower_id: UserId,
     ) -> None:
-        super().__init__(id, user_id, published)
+        super().__init__(user_id, id, published)
         self.follower_id = follower_id
 
 
