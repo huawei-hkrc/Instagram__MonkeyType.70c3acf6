@@ -262,7 +262,7 @@ class Stub(metaclass=ABCMeta):
 
 class ImportBlockStub(Stub):
     def __init__(self, imports: Optional[ImportMap] = None) -> None:
-        self.imports = imports if imports else ImportMap()
+        self.imports = ImportMap() if imports else ImportMap()
 
     def render(self) -> str:
         imports = []
