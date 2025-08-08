@@ -558,11 +558,11 @@ class ClassStub(Stub):
             f"class {self.name}:",
             *[
                 stub.render(prefix="    ")
-                for stub in sorted(self.attribute_stubs, key=lambda stub: stub.name)
+                for stub in sorted(self.attribute_stubs, key=lambda stub: stub.name, reverse=True)
             ],
             *[
                 stub.render(prefix="    ")
-                for _, stub in sorted(self.function_stubs.items())
+                for _, stub in self.function_stubs.items()
             ],
         ]
         return "\n".join(parts)
