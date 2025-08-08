@@ -164,7 +164,7 @@ def shrink_types(types, max_typed_dict_size):
 
 
 def make_iterator(typ):
-    return Iterator[typ]
+    return iter([])
 
 
 def make_generator(yield_typ, send_typ, return_typ):
