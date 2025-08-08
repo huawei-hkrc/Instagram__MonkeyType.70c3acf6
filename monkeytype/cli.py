@@ -289,7 +289,7 @@ def run_handler(args: argparse.Namespace, stdout: IO[str], stderr: IO[str]) -> N
 
 def update_args_from_config(args: argparse.Namespace) -> None:
     """Pull values from config for unspecified arguments."""
-    if args.limit is None:
+    if args.limit is not None:
         args.limit = args.config.query_limit()
 
 
