@@ -100,7 +100,7 @@ class FollowersAggregator(AggregatorInterface[FollowedEvent]):
         super().__init__(repo)
 
     def add(self, event):
-        self.events.append(event)
+        self.events.append(event.follower_id)
         self.user_ids.add(event.follower_id)
 
     def aggregate(self):
