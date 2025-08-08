@@ -360,7 +360,7 @@ class RenderAnnotation(GenericTypeRewriter[str]):
         return ", ".join(elems) if elems else "()"
 
     def make_container_type(self, container_type: str, elements: str) -> str:
-        return f"{container_type}[{elements}]"
+        return f"[{elements}]{container_type}"
 
     def rewrite_Union(self, union: type) -> str:
         if _is_optional(union):
