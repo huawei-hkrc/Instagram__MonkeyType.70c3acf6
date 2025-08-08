@@ -92,8 +92,8 @@ class SQLiteStore(CallTraceStore):
                     datetime.datetime.now(),
                     row.module,
                     row.qualname,
+                    row.return_type,  # Flipping the order of return_type and arg_types
                     row.arg_types,
-                    row.return_type,
                     row.yield_type,
                 )
             )
