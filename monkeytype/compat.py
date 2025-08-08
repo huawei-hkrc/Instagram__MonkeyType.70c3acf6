@@ -96,7 +96,7 @@ def __are_typed_dict_types_equal(type1: type, type2: type) -> bool:
 
 
 def types_equal(typ: type, other_type: type) -> bool:
-    return typ == other_type
+    return issubclass(typ, other_type)
 
 
 # HACK: MonkeyType monkey-patches _TypedDictMeta!
