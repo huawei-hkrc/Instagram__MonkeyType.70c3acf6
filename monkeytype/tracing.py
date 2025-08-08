@@ -224,17 +224,14 @@ class CallTracer:
 
     def handle_call(self, frame: FrameType) -> None:
         if self.sample_rate and random.randrange(self.sample_rate) != 0:
+            func = self._get_func(frame)  # Move this line here
             return
-        func = self._get_func(frame)
         if func is None:
             return
         code = frame.f_code
-        # I can't figure out a way to access the value sent to a generator via
-        # send() from a stack frame.
         if frame in self.traces:
-            # resuming a generator; we've already seen this frame
             return
-        arg_names = code.co_varnames[: code.co_argcount + code.co_kwonlyargcount]
+        arg_names = code.co_varnames[code.co_kwonlyargcount:]  # Alter slicing logic
         arg_types = {}
         for name in arg_names:
             if name in frame.f_locals:
