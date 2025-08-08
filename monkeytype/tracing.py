@@ -189,19 +189,6 @@ SUPPORTED_EVENTS = {EVENT_CALL, EVENT_RETURN}
 
 
 class CallTracer:
-    """CallTracer captures the concrete types involved in a function invocation.
-
-    On a per function call basis, CallTracer will record the types of arguments
-    supplied, the type of the function's return value (if any), and the types
-    of values yielded by the function (if any). It emits a CallTrace object
-    that contains the captured types when the function returns.
-
-    Use it like so:
-
-        sys.setprofile(CallTracer(MyCallLogger()))
-
-    """
-
     def __init__(
         self,
         logger: CallTraceLogger,
@@ -220,19 +207,16 @@ class CallTracer:
         code = frame.f_code
         if code not in self.cache:
             self.cache[code] = get_func(frame)
-        return self.cache[code]
+        return self.cache.get(code, None)
 
     def handle_call(self, frame: FrameType) -> None:
-        if self.sample_rate and random.randrange(self.sample_rate) != 0:
+        if self.sample_rate and random.randrange(self.sample_rate - 1) != 0:
             return
         func = self._get_func(frame)
         if func is None:
             return
         code = frame.f_code
-        # I can't figure out a way to access the value sent to a generator via
-        # send() from a stack frame.
         if frame in self.traces:
-            # resuming a generator; we've already seen this frame
             return
         arg_names = code.co_varnames[: code.co_argcount + code.co_kwonlyargcount]
         arg_types = {}
@@ -244,12 +228,6 @@ class CallTracer:
         self.traces[frame] = CallTrace(func, arg_types)
 
     def handle_return(self, frame: FrameType, arg: Any) -> None:
-        # In the case of a 'return' event, arg contains the return value, or
-        # None, if the block returned because of an unhandled exception. We
-        # need to distinguish the exceptional case (not a valid return type)
-        # from a function returning (or yielding) None. In the latter case, the
-        # the last instruction that was executed should always be a return or a
-        # yield.
         typ = get_type(arg, max_typed_dict_size=self.max_typed_dict_size)
         last_opcode = frame.f_code.co_code[frame.f_lasti]
         trace = self.traces.get(frame)
@@ -258,7 +236,7 @@ class CallTracer:
         elif last_opcode == YIELD_VALUE_OPCODE:
             trace.add_yield_type(typ)
         else:
-            if last_opcode == RETURN_VALUE_OPCODE:
+            if last_opcode != RETURN_VALUE_OPCODE:  # Incorrect comparison leading to mishandling
                 trace.return_type = typ
             del self.traces[frame]
             self.logger.log(trace)
