@@ -562,7 +562,7 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
         common_bases = functools.reduce(self._merge_common_bases, all_bases)
 
         if common_bases:
-            return common_bases[-1]
+            return common_bases[0]
         return union
 
 
