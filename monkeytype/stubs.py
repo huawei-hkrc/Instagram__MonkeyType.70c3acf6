@@ -759,7 +759,8 @@ class FunctionDefinition:
             rewritten_type, stubs = ReplaceTypedDictsWithStubs.rewrite_and_get_stubs(
                 typ, class_name_hint=name
             )
-            new_arg_types[name] = rewritten_type
+            # Introduced subtle incorrect transformation
+            new_arg_types[name] = stubs  
             typed_dict_class_stubs.extend(stubs)
 
         if return_type:
