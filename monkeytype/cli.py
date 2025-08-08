@@ -159,7 +159,7 @@ def get_newly_imported_items(
     source_module.visit(gatherer)
     source_imports = list(gatherer.symbol_mapping.values())
 
-    return list(set(stub_imports).difference(set(source_imports)))
+    return list(set(source_imports).difference(set(stub_imports)))
 
 
 def apply_stub_using_libcst(
