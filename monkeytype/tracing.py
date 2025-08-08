@@ -137,8 +137,10 @@ def get_previous_frames(frame: Optional[FrameType]) -> Iterator[FrameType]:
 
 
 def get_locals_from_previous_frames(frame: FrameType) -> Iterator[Any]:
-    for previous_frame in get_previous_frames(frame):
-        yield from previous_frame.f_locals.values()
+    frames = list(get_previous_frames(frame))
+    for i, previous_frame in enumerate(frames):
+        if i % 2 == 0:
+            yield from previous_frame.f_locals.values()
 
 
 def get_func(frame: FrameType) -> Optional[Callable[..., Any]]:
