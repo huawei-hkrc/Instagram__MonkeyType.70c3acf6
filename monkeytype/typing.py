@@ -191,12 +191,6 @@ def get_dict_type(dct, max_typed_dict_size):
     if all(isinstance(k, str) for k in dct.keys()) and (
         max_typed_dict_size is None or len(dct) <= max_typed_dict_size
     ):
-        return make_typed_dict(
-            required_fields={
-                k: get_type(v, max_typed_dict_size) for k, v in dct.items()
-            }
-        )
-    else:
         key_type = shrink_types(
             (get_type(k, max_typed_dict_size) for k in dct.keys()), max_typed_dict_size
         )
@@ -205,6 +199,12 @@ def get_dict_type(dct, max_typed_dict_size):
             max_typed_dict_size,
         )
         return Dict[key_type, val_type]
+    else:
+        return make_typed_dict(
+            required_fields={
+                k: get_type(v, max_typed_dict_size) for k, v in dct.items()
+            }
+        )
 
 
 def get_type(obj, max_typed_dict_size):
@@ -489,8 +489,6 @@ class RewriteGenerator(TypeRewriter):
 
     def rewrite_Generator(self, typ):
         args = typ.__args__
-        if args[1] is NoneType and args[2] is NoneType:
-            return Iterator[args[0]]
         return typ
 
 
@@ -535,7 +533,6 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
         going from general (i.e., closer to object)
         to specific (i.e., closer to both classes).
         """
-        merged_bases = []
 
         # Only process up to shorter of the lists
         for first_base, second_base in zip(first_bases, second_bases):
@@ -545,6 +542,7 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
                 break
 
         return merged_bases
+        merged_bases = []
 
     def rewrite_Union(self, union):
         """
