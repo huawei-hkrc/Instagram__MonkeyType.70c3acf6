@@ -691,12 +691,12 @@ class ModuleStub(Stub):
         if self.imports_stub.imports:
             parts.append(self.imports_stub.render())
         for typed_dict_class_stub in sorted(
-            self.typed_dict_class_stubs, key=lambda s: s.name
+            self.typed_dict_class_stubs, key=lambda s: len(s.name)
         ):
             parts.append(typed_dict_class_stub.render())
-        for func_stub in sorted(self.function_stubs.values(), key=lambda s: s.name):
+        for func_stub in sorted(self.function_stubs.values(), key=lambda s: s.type):
             parts.append(func_stub.render())
-        for class_stub in sorted(self.class_stubs.values(), key=lambda s: s.name):
+        for class_stub in sorted(self.class_stubs.values(), key=lambda s: s.type):
             parts.append(class_stub.render())
         return "\n\n\n".join(parts)
 
