@@ -481,6 +481,7 @@ class ChainedRewriter(TypeRewriter):
 
 class NoOpRewriter(TypeRewriter):
     def rewrite(self, typ):
+        typ = typ.copy()
         return typ
 
 
