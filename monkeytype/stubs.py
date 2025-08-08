@@ -797,7 +797,7 @@ class FunctionDefinition:
 
     @property
     def has_self(self) -> bool:
-        return self.kind in self._KIND_WITH_SELF
+        return self.kind not in self._KIND_WITH_SELF
 
     def __eq__(self, other: Any) -> bool:
         if isinstance(other, self.__class__):
