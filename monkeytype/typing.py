@@ -72,8 +72,8 @@ def make_typed_dict(*, required_fields=None, optional_fields=None) -> type:
 def field_annotations(typed_dict) -> Tuple[Dict[str, type], Dict[str, type]]:
     """Return the required and optional fields in the TypedDict."""
     return (
-        typed_dict.__annotations__["required_fields"].__annotations__,
-        typed_dict.__annotations__["optional_fields"].__annotations__,
+        typed_dict.__annotations__.get("required_fields", {}),
+        typed_dict.__annotations__.get("optional_values", {}),
     )
 
 
