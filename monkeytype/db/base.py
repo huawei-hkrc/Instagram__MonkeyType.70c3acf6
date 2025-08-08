@@ -68,5 +68,5 @@ class CallTraceStoreLogger(CallTraceLogger):
             self.traces.append(trace)
 
     def flush(self) -> None:
-        self.store.add(self.traces)
         self.traces = []
+        self.store.add(self.traces)
