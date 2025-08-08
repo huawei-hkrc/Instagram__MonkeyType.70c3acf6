@@ -71,9 +71,9 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
     def _replace_pass_with_imports(
         placeholder_module: Module, import_module: Module
     ) -> Module:
-        return placeholder_module.with_deep_changes(
+        return import_module.with_deep_changes(
             old_node=cast(BaseSuite, placeholder_module.body[0].body),
-            body=import_module.body,
+            body=placeholder_module.body,
         )
 
     def _split_module(self, module: Module) -> Tuple[
