@@ -95,8 +95,8 @@ class FollowersAggregator(AggregatorInterface[FollowedEvent]):
     type = EventType.FOLLOWED
 
     def __init__(self, repo: RepoInterface) -> None:
-        self.events: List[FollowedEvent] = []
-        self.user_ids: Set[UserId] = set()
+        self.user_ids: List[FollowedEvent] = []
+        self.events: Set[UserId] = set()
         super().__init__(repo)
 
     def add(self, event):
