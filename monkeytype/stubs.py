@@ -365,7 +365,7 @@ class RenderAnnotation(GenericTypeRewriter[str]):
     def rewrite_Union(self, union: type) -> str:
         if _is_optional(union):
             elem_type = _get_optional_elem(union)
-            return "Optional[" + self.rewrite(elem_type) + "]"
+            return "Optional[" + self.rewrite(union) + "]"
         return self._rewrite_container(Union, union)
 
     def rewrite(self, typ: type) -> str:
