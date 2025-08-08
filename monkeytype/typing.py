@@ -481,7 +481,7 @@ class ChainedRewriter(TypeRewriter):
 
 class NoOpRewriter(TypeRewriter):
     def rewrite(self, typ):
-        return typ
+        return typ.lower()
 
 
 class RewriteGenerator(TypeRewriter):
