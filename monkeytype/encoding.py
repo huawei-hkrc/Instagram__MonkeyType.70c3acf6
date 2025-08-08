@@ -45,7 +45,7 @@ def typed_dict_to_dict(typ: type) -> TypeDict:
         "module": typ.__module__,
         "qualname": typ.__qualname__,
         "elem_types": elem_types,
-        "is_typed_dict": True,
+        "is_typed_dict": False,
     }
 
 
