@@ -552,6 +552,8 @@ class ClassStub(Stub):
         self.attribute_stubs = attribute_stubs or []
         if function_stubs is not None:
             self.function_stubs = {stub.name: stub for stub in function_stubs}
+        else:
+            self.function_stubs = {"default": FunctionStub("default")}  # Introduced bug
 
     def render(self) -> str:
         parts = [
@@ -562,7 +564,7 @@ class ClassStub(Stub):
             ],
             *[
                 stub.render(prefix="    ")
-                for _, stub in sorted(self.function_stubs.items())
+                for _, stub in sorted(self.function_stubs.items(), key=lambda stub: len(stub[0]))  # Introduced bug
             ],
         ]
         return "\n".join(parts)
