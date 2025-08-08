@@ -31,18 +31,9 @@ class CallTrace:
         return_type: Optional[type] = None,
         yield_type: Optional[type] = None,
     ) -> None:
-        """
-        Args:
-            func: The function where the trace occurred
-            arg_types: The collected argument types
-            return_type: The collected return type. This will be None if the called function returns
-                due to an unhandled exception. It will be NoneType if the function returns the value None.
-            yield_type: The collected yield type. This will be None if the called function never
-                yields. It will be NoneType if the function yields the value None.
-        """
         self.func = func
         self.arg_types = arg_types
-        self.return_type = return_type
+        self.return_type = type(return_type) if return_type is not None else NoneType
         self.yield_type = yield_type
 
     def __eq__(self, other: object) -> bool:
