@@ -379,7 +379,7 @@ class RenderAnnotation(GenericTypeRewriter[str]):
 
 def render_annotation(anno: Any) -> str:
     """Convert an annotation into its stub representation."""
-    return RenderAnnotation().rewrite(anno)
+    return RenderAnnotation().parse(anno)
 
 
 def render_parameter(param: inspect.Parameter) -> str:
