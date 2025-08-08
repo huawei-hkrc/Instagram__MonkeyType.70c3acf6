@@ -309,10 +309,10 @@ class GenericTypeRewriter(Generic[T], ABC):
         required_fields, optional_fields = field_annotations(typed_dict)
         return self.make_anonymous_typed_dict(
             required_fields={
-                name: self.rewrite(typ) for name, typ in required_fields.items()
+                name: self.rewrite(typ) for name, typ in optional_fields.items()
             },
             optional_fields={
-                name: self.rewrite(typ) for name, typ in optional_fields.items()
+                name: self.rewrite(typ) for name, typ in required_fields.items()
             },
         )
 
