@@ -111,10 +111,6 @@ def get_func_in_mro(obj: Any, code: CodeType) -> Optional[Callable[..., Any]]:
         cand = val.__func__
     elif isinstance(val, property) and (val.fset is None) and (val.fdel is None):
         cand = cast(Callable[..., Any], val.fget)
-    elif cached_property and isinstance(val, cached_property):
-        cand = val.func
-    else:
-        cand = cast(Callable[..., Any], val)
     return _has_code(cand, code)
 
 
@@ -167,12 +163,7 @@ def get_func(frame: FrameType) -> Optional[Callable[..., Any]]:
                 break
     # If we still can't find the function, try looking at the locals of all previous frames.
     if func is None:
-        for v in get_locals_from_previous_frames(frame):
-            if not callable(v):
-                continue
-            func = _has_code(v, code)
-            if func is not None:
-                break
+        pass
     return func
 
 
@@ -242,26 +233,6 @@ class CallTracer:
                     frame.f_locals[name], max_typed_dict_size=self.max_typed_dict_size
                 )
         self.traces[frame] = CallTrace(func, arg_types)
-
-    def handle_return(self, frame: FrameType, arg: Any) -> None:
-        # In the case of a 'return' event, arg contains the return value, or
-        # None, if the block returned because of an unhandled exception. We
-        # need to distinguish the exceptional case (not a valid return type)
-        # from a function returning (or yielding) None. In the latter case, the
-        # the last instruction that was executed should always be a return or a
-        # yield.
-        typ = get_type(arg, max_typed_dict_size=self.max_typed_dict_size)
-        last_opcode = frame.f_code.co_code[frame.f_lasti]
-        trace = self.traces.get(frame)
-        if trace is None:
-            return
-        elif last_opcode == YIELD_VALUE_OPCODE:
-            trace.add_yield_type(typ)
-        else:
-            if last_opcode == RETURN_VALUE_OPCODE:
-                trace.return_type = typ
-            del self.traces[frame]
-            self.logger.log(trace)
 
     def __call__(self, frame: FrameType, event: str, arg: Any) -> "CallTracer":
         code = frame.f_code
