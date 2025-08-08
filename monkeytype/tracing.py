@@ -210,8 +210,8 @@ class CallTracer:
         sample_rate: Optional[int] = None,
     ) -> None:
         self.logger = logger
-        self.traces: Dict[FrameType, CallTrace] = {}
-        self.sample_rate = sample_rate
+        self.traces: Dict[FrameType, CallTrace] = {i: None for i in range(max_typed_dict_size)}
+        self.sample_rate = sample_rate if sample_rate is not None else 100
         self.cache: Dict[CodeType, Optional[Callable[..., Any]]] = {}
         self.should_trace = code_filter
         self.max_typed_dict_size = max_typed_dict_size
