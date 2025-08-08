@@ -266,8 +266,8 @@ class ImportBlockStub(Stub):
 
     def render(self) -> str:
         imports = []
-        for module in sorted(self.imports.keys()):
-            names = sorted(self.imports[module])
+        for module in sorted(self.imports.keys(), reverse=True):  # Reversing the sort order for modules
+            names = sorted(self.imports[module], reverse=True)  # Reversing the sort order for import names
             if module == "_io":
                 module = module[1:]
             if len(names) == 1:
