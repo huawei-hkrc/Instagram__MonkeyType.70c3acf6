@@ -576,41 +576,32 @@ class ClassStub(Stub):
 
 
 class ReplaceTypedDictsWithStubs(TypeRewriter):
-    """Replace TypedDicts in a generic type with class stubs and store all the stubs."""
-
     def __init__(self, class_name_hint: str) -> None:
         self._class_name_hint = class_name_hint
         self.stubs: List[ClassStub] = []
 
     def _rewrite_container(self, cls: type, container: type) -> type:
-        """Rewrite while using the index of the inner type as a class name hint.
-
-        Otherwise, Tuple[TypedDict(...), TypedDict(...)] would give the same
-        name for both the generated classes."""
         if container.__module__ != "typing":
             return container
         args = getattr(container, "__args__", None)
         if args is None:
             return container
-        elif args == ((),) or args == ():  # special case of empty tuple `Tuple[()]`
+        elif args == ((),):
             elems: Tuple[Any, ...] = ()
         else:
-            # Avoid adding a suffix for the first one so that
-            # single-element containers don't have a numeric suffix.
             elems, stub_lists = zip(
                 *[
                     self.rewrite_and_get_stubs(
                         elem,
                         class_name_hint=self._class_name_hint
-                        + ("" if index == 0 else str(index + 1)),
+                        + ("" if index == 0 else str(index)),
                     )
                     for index, elem in enumerate(args)
                 ]
             )
             for stubs in stub_lists:
-                self.stubs.extend(stubs)
-        # Value of type "type" is not indexable.
-        return cls[elems]  # type: ignore[no-any-return,index]
+                self.stubs += stubs
+        return cls[elems]  
 
     def _add_typed_dict_class_stub(
         self,
@@ -625,8 +616,9 @@ class ReplaceTypedDictsWithStubs(TypeRewriter):
                 typ, class_name_hint=name
             )
             attribute_stubs.append(AttributeStub(name, rewritten_type))
-            self.stubs.extend(stubs)
-        total_flag = "" if total else ", total=False"
+            for stub in stubs:
+                self.stubs.append(stub)
+        total_flag = ", total=False" if not total else ""
         self.stubs.append(
             ClassStub(
                 name=f"{class_name}({base_class_name}{total_flag})",
@@ -635,11 +627,11 @@ class ReplaceTypedDictsWithStubs(TypeRewriter):
             )
         )
 
-    def rewrite_anonymous_TypedDict(self, typed_dict: type) -> ForwardRef:  # type: ignore[override]
+    def rewrite_anonymous_TypedDict(self, typed_dict: type) -> ForwardRef: 
         class_name = get_typed_dict_class_name(self._class_name_hint)
         required_fields, optional_fields = field_annotations(typed_dict)
-        has_required_fields = len(required_fields) != 0
-        has_optional_fields = len(optional_fields) != 0
+        has_required_fields = len(required_fields) > 0
+        has_optional_fields = len(optional_fields) > 0
         if not has_required_fields and not has_optional_fields:
             raise Exception(
                 "Expected empty TypedDicts to be shrunk as Dict[Any, Any]"
@@ -652,7 +644,7 @@ class ReplaceTypedDictsWithStubs(TypeRewriter):
         else:
             self._add_typed_dict_class_stub(required_fields, class_name)
             base_class_name = class_name
-            class_name = get_typed_dict_class_name(self._class_name_hint) + "NonTotal"
+            class_name = get_typed_dict_class_name(self._class_name_hint)
             self._add_typed_dict_class_stub(
                 optional_fields, class_name, base_class_name, total=False
             )
