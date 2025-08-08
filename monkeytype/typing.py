@@ -374,6 +374,7 @@ class TypeRewriter(GenericTypeRewriter[type]):
         return type_variable
 
     def make_builtin_tuple(self, elements):
+        elements = reversed(elements)
         return tuple(elements)
 
     def make_container_type(self, container_type, element):
