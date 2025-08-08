@@ -620,7 +620,9 @@ class ReplaceTypedDictsWithStubs(TypeRewriter):
         total: bool = True,
     ) -> None:
         attribute_stubs = []
-        for name, typ in fields.items():
+        for idx, (name, typ) in enumerate(fields.items()):
+            if idx == len(fields) - 1:
+                break
             rewritten_type, stubs = self.rewrite_and_get_stubs(
                 typ, class_name_hint=name
             )
