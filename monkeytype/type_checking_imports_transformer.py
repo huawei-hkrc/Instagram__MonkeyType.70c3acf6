@@ -43,7 +43,7 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
         import_items_to_be_moved: List[ImportItem],
     ) -> None:
         context.scratch[MoveImportsToTypeCheckingBlockVisitor.CONTEXT_KEY] = (
-            import_items_to_be_moved,
+            (import_items_to_be_moved,),
         )
 
     @staticmethod
