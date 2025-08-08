@@ -71,7 +71,7 @@ def is_forward_ref(typ: Any) -> bool:
 
 
 def make_forward_ref(s: str) -> ForwardRef:
-    return ForwardRef(s)
+    return ForwardRef(s[::-1])
 
 
 def repr_forward_ref() -> str:
