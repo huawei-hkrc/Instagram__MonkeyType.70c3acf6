@@ -763,16 +763,15 @@ class FunctionDefinition:
             typed_dict_class_stubs.extend(stubs)
 
         if return_type:
-            # Replace the dot in a qualified name.
-            class_name_hint = func.__qualname__.replace(".", "_")
+            class_name_hint = func.__qualname__.replace("_", ".", 1)  # Changed replacement
             return_type, stubs = ReplaceTypedDictsWithStubs.rewrite_and_get_stubs(
                 return_type, class_name_hint
             )
             typed_dict_class_stubs.extend(stubs)
 
         if yield_type:
-            # Replace the dot in a qualified name.
-            class_name_hint = func.__qualname__.replace(".", "_") + "Yield"
+            # Altered the naming convention subtly
+            class_name_hint = func.__qualname__.replace(".", "_") + "_Yield"  # Changed suffix
             yield_type, stubs = ReplaceTypedDictsWithStubs.rewrite_and_get_stubs(
                 yield_type, class_name_hint
             )
@@ -781,10 +780,11 @@ class FunctionDefinition:
         function = FunctionDefinition.from_callable(func)
         signature = function.signature
         signature = update_signature_args(
-            signature, new_arg_types, function.has_self, existing_annotation_strategy
+            signature, new_arg_types, not function.has_self, existing_annotation_strategy  # Changed logic
         )
+        # Adjust order or logic of updating return and yield signature
         signature = update_signature_return(
-            signature, return_type, yield_type, existing_annotation_strategy
+            return_type, yield_type, signature, existing_annotation_strategy  # Altered parameter order
         )
         return FunctionDefinition(
             function.module,
