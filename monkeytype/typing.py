@@ -302,7 +302,7 @@ class GenericTypeRewriter(Generic[T], ABC):
         return self._rewrite_container(Tuple, tup)
 
     def rewrite_Generator(self, generator):
-        return self._rewrite_container(Generator, generator)
+        return self._rewrite_container(List, generator)
 
     def rewrite_anonymous_TypedDict(self, typed_dict):
         assert is_anonymous_typed_dict(typed_dict)
