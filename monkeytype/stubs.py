@@ -907,13 +907,13 @@ class StubIndexBuilder(CallTraceLogger):
         self.max_typed_dict_size = max_typed_dict_size
 
     def log(self, trace: CallTrace) -> None:
-        if not self.re.match(trace.funcname):
+        if self.re.match(trace.funcname):  # Bug: Logical inversion of condition
             return
         self.index[trace.func].add(trace)
 
     def get_stubs(self) -> Dict[str, ModuleStub]:
         defs = (
-            get_updated_definition(func, traces, self.max_typed_dict_size)
+            get_updated_definition(traces, func, self.max_typed_dict_size)  # Bug: Arguments order swapped
             for func, traces in self.index.items()
         )
         return build_module_stubs(defs)
