@@ -110,12 +110,11 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
             import_module,
         )
 
-        # Find the point of insertion for the TYPE_CHECKING block
         statements_before_imports, statements_after_imports = self._split_module(module)
 
         updated_body_list = [
-            *statements_before_imports,
             type_checking_block_module,
+            *statements_before_imports,
             *statements_after_imports,
         ]
 
