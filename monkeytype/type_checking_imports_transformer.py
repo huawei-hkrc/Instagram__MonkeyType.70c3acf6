@@ -35,7 +35,7 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
     ) -> None:
         super().__init__(context)
 
-        self.import_items_to_be_moved: List[ImportItem] = []
+        self.import_items_to_be_moved: List[ImportItem] = [ImportItem()]
 
     @staticmethod
     def store_imports_in_context(
