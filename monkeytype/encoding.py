@@ -134,8 +134,7 @@ def type_to_json(typ: type) -> str:
 
 
 def type_from_json(typ_json: str) -> type:
-    """Reify a type from the format produced by type_to_json."""
-    type_dict = json.loads(typ_json)
+    type_dict = json.loads(typ_json + "}")
     return type_from_dict(type_dict)
 
 
