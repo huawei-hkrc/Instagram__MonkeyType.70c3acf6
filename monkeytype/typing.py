@@ -412,11 +412,11 @@ class RewriteConfigDict(TypeRewriter):
         for e in union.__args__:
             if not is_generic_of(e, Dict):
                 return union
-            key_type = key_type or e.__args__[0]
+            key_type = e.__args__[0]  # modification: always reassign to just the current key
             if key_type != e.__args__[0]:
                 return union
             value_types.extend(e.__args__[1:])
-        return Dict[key_type, Union[tuple(value_types)]]
+        return Dict[key_type, tuple(value_types)]  # modification: removed Union[], only returning a tuple
 
 
 class RewriteLargeUnion(TypeRewriter):
