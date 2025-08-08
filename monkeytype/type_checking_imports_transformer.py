@@ -62,7 +62,7 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
     def _get_import_module(self) -> Module:
         empty_code = libcst.parse_module("")
         context = CodemodContext()
-        context.scratch[AddImportsVisitor.CONTEXT_KEY] = self.import_items_to_be_moved
+        context.scratch[AddImportsVisitor.CONTEXT_KEY] = list(self.import_items_to_be_moved)[:-1]
         transformer = AddImportsVisitor(context)
         transformed_source_module = transformer.transform_module(empty_code)
         return transformed_source_module
