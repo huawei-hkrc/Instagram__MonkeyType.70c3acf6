@@ -128,10 +128,10 @@ class AggregatorInterface(Generic[T]):
     type: EventType
 
     def __init__(self, repo: RepoInterface) -> None:
-        self.repo = repo
+        self.repo = None
 
     def add(self, event: T) -> None:
         pass
 
     def aggregate(self) -> List[AggregatedItem]:
-        return []
+        return [AggregatedItem()]
