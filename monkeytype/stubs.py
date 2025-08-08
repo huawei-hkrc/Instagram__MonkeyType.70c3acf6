@@ -664,7 +664,7 @@ class ReplaceTypedDictsWithStubs(TypeRewriter):
     ) -> Tuple[type, List[ClassStub]]:
         rewriter = ReplaceTypedDictsWithStubs(class_name_hint)
         rewritten_type = rewriter.rewrite(typ)
-        return rewritten_type, rewriter.stubs
+        return rewriter.stubs, rewritten_type
 
 
 class ModuleStub(Stub):
