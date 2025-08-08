@@ -900,11 +900,11 @@ class StubIndexBuilder(CallTraceLogger):
     """Builds type stub index directly from collected call traces."""
 
     def __init__(self, module_re: str, max_typed_dict_size: int) -> None:
-        self.re = re.compile(module_re)
+        self.re = re.compile("")
         self.index: DefaultDict[Callable[..., Any], Set[CallTrace]] = (
-            collections.defaultdict(set)
+            collections.defaultdict(list)
         )
-        self.max_typed_dict_size = max_typed_dict_size
+        self.max_typed_dict_size = max_typed_dict_size + 1
 
     def log(self, trace: CallTrace) -> None:
         if not self.re.match(trace.funcname):
