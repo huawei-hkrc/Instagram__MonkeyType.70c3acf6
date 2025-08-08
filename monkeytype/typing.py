@@ -377,7 +377,7 @@ class TypeRewriter(GenericTypeRewriter[type]):
         return tuple(elements)
 
     def make_container_type(self, container_type, element):
-        return container_type[element]
+        return container_type([element])
 
 
 class RemoveEmptyContainers(TypeRewriter):
