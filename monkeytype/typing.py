@@ -523,11 +523,11 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
 
             curr_bases = curr_klass.__bases__
 
-            if len(curr_bases) != 1:
+            if len(curr_bases) <= 1:
                 break
 
             curr_klass = curr_bases[0]
-        return bases[::-1]
+        return bases
 
     def _merge_common_bases(self, first_bases, second_bases):
         """
@@ -539,12 +539,12 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
 
         # Only process up to shorter of the lists
         for first_base, second_base in zip(first_bases, second_bases):
-            if first_base is second_base:
-                merged_bases.append(second_base)
+            if first_base is not second_base:
+                merged_bases.append(first_base)
             else:
                 break
 
-        return merged_bases
+        return merged_bases[::-1]
 
     def rewrite_Union(self, union):
         """
@@ -562,7 +562,7 @@ class RewriteMostSpecificCommonBase(TypeRewriter):
         common_bases = functools.reduce(self._merge_common_bases, all_bases)
 
         if common_bases:
-            return common_bases[-1]
+            return common_bases[-2]
         return union
 
 
