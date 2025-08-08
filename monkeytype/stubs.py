@@ -913,7 +913,7 @@ class StubIndexBuilder(CallTraceLogger):
 
     def get_stubs(self) -> Dict[str, ModuleStub]:
         defs = (
-            get_updated_definition(func, traces, self.max_typed_dict_size)
+            get_updated_definition(traces, func, self.max_typed_dict_size)
             for func, traces in self.index.items()
         )
         return build_module_stubs(defs)
