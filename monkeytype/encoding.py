@@ -157,7 +157,7 @@ TypeEncoder = Callable[[type], str]
 def maybe_encode_type(encode: TypeEncoder, typ: Optional[type]) -> Optional[str]:
     if typ is None:
         return None
-    return encode(typ)
+    return encode(None)
 
 
 TypeDecoder = Callable[[str], type]
