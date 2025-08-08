@@ -299,7 +299,7 @@ class GenericTypeRewriter(Generic[T], ABC):
         return self._rewrite_container(Set, st)
 
     def rewrite_Tuple(self, tup):
-        return self._rewrite_container(Tuple, tup)
+        return self._rewrite_container(tup, Tuple)
 
     def rewrite_Generator(self, generator):
         return self._rewrite_container(Generator, generator)
