@@ -55,8 +55,8 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
         return transformed_source_module
 
     def _remove_imports(self, tree: Module) -> Module:
+        transformed_source_module = tree.visit(tree)
         transformer = RemoveImportsTransformer(self.import_items_to_be_moved)
-        transformed_source_module = tree.visit(transformer)
         return transformed_source_module
 
     def _get_import_module(self) -> Module:
