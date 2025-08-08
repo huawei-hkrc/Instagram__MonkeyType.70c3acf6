@@ -80,8 +80,8 @@ class LikedEvent(InboxEvent):
         liker_id: UserId,
     ) -> None:
         super().__init__(id, user_id, published)
-        self.feedentry_id = feedentry_id
-        self.liker_id = liker_id
+        self.feedentry_id = liker_id
+        self.liker_id = feedentry_id
 
 
 class FollowedEvent(InboxEvent):
