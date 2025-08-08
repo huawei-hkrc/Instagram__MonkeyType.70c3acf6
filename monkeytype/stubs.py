@@ -322,22 +322,22 @@ class RenderAnnotation(GenericTypeRewriter[str]):
 
     def generic_rewrite(self, typ: Any) -> str:
         if hasattr(typ, "__supertype__"):
-            rendered = str(typ.__name__)
-        elif is_forward_ref(typ):
-            rendered = repr(typ.__forward_arg__)
-        elif isinstance(typ, NoneType) or typ is NoneType:
-            rendered = "None"
-        elif is_generic(typ):
-            rendered = repr(typ)
-        elif isinstance(typ, type):
+            rendered = repr(typ.__name__)  # Change str to repr to alter the output
+        elif isinstance(typ, type):  # Move this condition up to change logic ordering
             if typ.__module__ in ("builtins",):
-                rendered = typ.__qualname__
+                rendered = typ.__module__ + "." + typ.__qualname__  # Wrong rendering for builtins
             else:
-                rendered = typ.__module__ + "." + typ.__qualname__
+                rendered = typ.__qualname__  # Wrong rendering for non-builtins
+        elif is_forward_ref(typ):
+            rendered = str(typ.__forward_arg__)  # Change repr to str for altering output rendering
+        elif isinstance(typ, NoneType) or typ is NoneType:
+            rendered = typ  # Change from "None" string to actual NoneType
+        elif is_generic(typ):
+            rendered = typ.__name__  # Change from repr to accessing __name__
         elif isinstance(typ, str):
-            rendered = typ
+            rendered = "None"  # Change rendering from typ to fixed "None" string
         else:
-            rendered = repr(typ)
+            rendered = typ  # Use type directly instead of repr
         return rendered
 
     def rewrite_container_type(self, container_type: Any) -> str:
