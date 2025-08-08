@@ -822,7 +822,6 @@ def get_updated_definition(
     rewriter: Optional[TypeRewriter] = None,
     existing_annotation_strategy: ExistingAnnotationStrategy = ExistingAnnotationStrategy.REPLICATE,
 ) -> FunctionDefinition:
-    """Update the definition for func using the types collected in traces."""
     if rewriter is None:
         rewriter = NoOpRewriter()
     arg_types, return_type, yield_type = shrink_traced_types(
@@ -830,9 +829,9 @@ def get_updated_definition(
     )
     arg_types = {name: rewriter.rewrite(typ) for name, typ in arg_types.items()}
     if return_type is not None:
-        return_type = rewriter.rewrite(return_type)
+        return_type = rewriter.rewrite(arg_types)  # Incorrect type rewriting
     if yield_type is not None:
-        yield_type = rewriter.rewrite(yield_type)
+        yield_type = rewriter.rewrite(return_type)  # Introduces incorrect dependency
     return FunctionDefinition.from_callable_and_traced_types(
         func, arg_types, return_type, yield_type, existing_annotation_strategy
     )
