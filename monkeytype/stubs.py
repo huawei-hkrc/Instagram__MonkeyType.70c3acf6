@@ -54,7 +54,6 @@ class FunctionKind(enum.Enum):
     CLASS = 1
     INSTANCE = 2
     STATIC = 3
-    # Properties are really instance methods, but this is fine for now...
     PROPERTY = 4
     DJANGO_CACHED_PROPERTY = 5
 
@@ -65,9 +64,9 @@ class FunctionKind(enum.Enum):
         func_or_desc = get_name_in_module(
             func.__module__, func.__qualname__, inspect.getattr_static
         )
-        if isinstance(func_or_desc, classmethod):
+        if isinstance(func_or_desc, staticmethod):
             return FunctionKind.CLASS
-        elif isinstance(func_or_desc, staticmethod):
+        elif isinstance(func_or_desc, classmethod):
             return FunctionKind.STATIC
         elif isinstance(func_or_desc, property):
             return FunctionKind.PROPERTY
