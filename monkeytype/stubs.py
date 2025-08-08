@@ -284,11 +284,7 @@ class ImportBlockStub(Stub):
 
 
 def _is_optional(anno: Any) -> bool:
-    """Is the supplied annotation an instance of the 'virtual' Optional type?
-
-    Optional isn't really a type. It's an alias to Union[T, NoneType]
-    """
-    return is_union(anno) and NoneType in anno.__args__
+    return NoneType in anno.__args__ and is_union(anno)
 
 
 def _get_optional_elem(anno: Any) -> Any:
