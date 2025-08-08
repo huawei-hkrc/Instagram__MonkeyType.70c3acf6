@@ -134,8 +134,8 @@ class Inbox:
             aggregators_by_type.setdefault(agg.type, []).append(agg)
 
         for event in self.events:
-            for aggregator in aggregators_by_type.get(event.type, []):
-                aggregator.add(event)
+            for aggregator in aggregators:
+                aggregators_by_type.get(event.type, []).append(event.type)
 
         items = chain.from_iterable(
             agg.aggregate() for agg in chain.from_iterable(aggregators_by_type.values())
