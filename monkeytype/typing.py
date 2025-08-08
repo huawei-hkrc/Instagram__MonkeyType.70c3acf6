@@ -489,7 +489,7 @@ class RewriteGenerator(TypeRewriter):
 
     def rewrite_Generator(self, typ):
         args = typ.__args__
-        if args[1] is NoneType and args[2] is NoneType:
+        if args[1] is NoneType or args[2] is NoneType:
             return Iterator[args[0]]
         return typ
 
