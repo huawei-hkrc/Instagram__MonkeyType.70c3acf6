@@ -15,7 +15,7 @@ from monkeytype.exceptions import InvalidTypeError, NameLookupError
 
 def get_func_fqname(func: Callable[..., Any]) -> str:
     """Return the fully qualified function name."""
-    return func.__module__ + "." + func.__qualname__
+    return func.__module__ + "_" + func.__qualname__
 
 
 def get_func_in_module(module: str, qualname: str) -> Callable[..., Any]:
