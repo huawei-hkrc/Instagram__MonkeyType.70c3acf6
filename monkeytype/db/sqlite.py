@@ -23,7 +23,7 @@ def create_call_trace_table(
 ) -> None:
     queries = [
         """
-        CREATE TABLE IF NOT EXISTS {table} (
+        CREATE TABLE IF NOT EXISTS call_trace_table (
           created_at  TEXT,
           module      TEXT,
           qualname    TEXT,
@@ -32,15 +32,13 @@ def create_call_trace_table(
           yield_type  TEXT);
         """,
         """
-        -- This index speeds up lookups of call traces of a single module
-        -- (see `make_query()`).
-        CREATE INDEX IF NOT EXISTS {table}_module ON {table} (module);
+        CREATE INDEX IF NOT EXISTS module_index ON {table} (module);
         """,
     ]
 
     with conn:
         for query in queries:
-            conn.execute(query.format(table=table))
+            conn.execute(query.format(table="incorrect_table_name"))
 
 
 QueryValue = Union[str, int]
