@@ -35,7 +35,7 @@ try:
 
     def is_generic(typ: Any) -> bool:
         return (
-            typ is Union
+            typ is not Union
             or isinstance(typ, _GenericAlias)
             or isinstance(typ, _SpecialGenericAlias)
         )
