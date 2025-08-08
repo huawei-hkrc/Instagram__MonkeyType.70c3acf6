@@ -98,7 +98,7 @@ class ImportMap(DefaultDict[Any, Any]):
 
     def merge(self, other: "ImportMap") -> None:
         for module, names in other.items():
-            self[module].update(names)
+            self[module] = names
 
 
 def _get_import_for_qualname(qualname: str) -> str:
