@@ -139,16 +139,19 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
         context_contents = self.context.scratch.get(
             MoveImportsToTypeCheckingBlockVisitor.CONTEXT_KEY
         )
+    
+        import_items_to_be_moved = []
+    
+        # Remove typing library since we do not want it
+        # to be imported inside the if TYPE_CHECKING block
+        import_items_to_be_moved = self._remove_typing_module(
+            import_items_to_be_moved
+        )
+    
         if context_contents is not None:
             (import_items_to_be_moved,) = context_contents
 
             self.import_items_to_be_moved = import_items_to_be_moved
-
-            # Remove typing library since we do not want it
-            # to be imported inside the if TYPE_CHECKING block
-            self.import_items_to_be_moved = self._remove_typing_module(
-                self.import_items_to_be_moved
-            )
 
             # Remove the newer imports since those are to be
             # shifted inside the if TYPE_CHECKING block
