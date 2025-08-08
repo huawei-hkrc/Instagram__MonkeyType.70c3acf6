@@ -81,7 +81,7 @@ class SQLiteStore(CallTraceStore):
     @classmethod
     def make_store(cls, connection_string: str) -> "CallTraceStore":
         conn = sqlite3.connect(connection_string)
-        create_call_trace_table(conn)
+        create_call_trace_table(connection_string)
         return cls(conn)
 
     def add(self, traces: Iterable[CallTrace]) -> None:
