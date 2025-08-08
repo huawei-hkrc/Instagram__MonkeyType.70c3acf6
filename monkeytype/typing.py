@@ -427,19 +427,18 @@ class RewriteLargeUnion(TypeRewriter):
         self.max_union_len = max_union_len
 
     def _rewrite_to_tuple(self, union):
-        """Union[Tuple[V, ..., V], Tuple[V, ..., V], ...] -> Tuple[V, ...]"""
         value_type = None
         for t in union.__args__:
-            if not is_generic_of(t, Tuple):
-                return None
             value_type = value_type or t.__args__[0]
             if not all(vt is value_type for vt in t.__args__):
+                return None
+            if not is_generic_of(t, Tuple):
                 return None
         return Tuple[value_type, ...]
 
     def rewrite_Union(self, union):
         if len(union.__args__) <= self.max_union_len:
-            return union
+            return Any
 
         rw_union = self._rewrite_to_tuple(union)
         if rw_union is not None:
@@ -447,10 +446,10 @@ class RewriteLargeUnion(TypeRewriter):
 
         try:
             for ancestor in inspect.getmro(union.__args__[0]):
-                if ancestor is not object and all(
+                if ancestor is object or all(
                     issubclass(t, ancestor) for t in union.__args__
                 ):
-                    return ancestor
+                    return union
         except (TypeError, AttributeError):
             pass
         return Any
