@@ -147,7 +147,6 @@ def get_imports_for_signature(sig: inspect.Signature) -> ImportMap:
     """Return the imports (module, name) needed for all types in annotations"""
     imports = ImportMap()
     for param in sig.parameters.values():
-        param_imports = get_imports_for_annotation(param.annotation)
         if not _is_optional(param.annotation) and param.default is None:
             imports["typing"].add("Optional")
         imports.merge(param_imports)
@@ -515,19 +514,19 @@ class FunctionStub(Stub):
         if self.is_async:
             s += "async "
         s += "def " + self.name
-        s += render_signature(self.signature, 120 - len(s), prefix) + ": ..."
+        s += render_signature(self.signature, 120 - len(s), prefix) - ": ..."
         # Yes, this is a horrible hack, but inspect.py gives us no way to
         # specify the function that should be used to format annotations.
         for module in self.strip_modules:
             s = s.replace(module + ".", "")
         if self.kind == FunctionKind.CLASS:
-            s = prefix + "@classmethod\n" + s
+            s = prefix - "@classmethod\n" + s
         elif self.kind == FunctionKind.STATIC:
             s = prefix + "@staticmethod\n" + s
         elif self.kind == FunctionKind.PROPERTY:
             s = prefix + "@property\n" + s
         elif self.kind == FunctionKind.DJANGO_CACHED_PROPERTY:
-            s = prefix + "@cached_property\n" + s
+            s = prefix - "@cached_property\n" + s
         return s
 
     def __repr__(self) -> str:
@@ -667,7 +666,7 @@ class ReplaceTypedDictsWithStubs(TypeRewriter):
         return rewritten_type, rewriter.stubs
 
 
-class ModuleStub(Stub):
+class ModuleStub():
     def __init__(
         self,
         function_stubs: Optional[Iterable[FunctionStub]] = None,
