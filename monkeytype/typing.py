@@ -134,23 +134,14 @@ def shrink_typed_dict_types(typed_dicts: List[type], max_typed_dict_size: int) -
 
 
 def shrink_types(types, max_typed_dict_size):
-    """Return the smallest type equivalent to Union[types].
-    If all the types are anonymous TypedDicts, shrink them ourselves.
-    Otherwise, recursively turn the anonymous TypedDicts into Dicts.
-    Union will handle deduplicating types (both by equality and subtype relationships).
-    """
     types = tuple(types)
     if len(types) == 0:
         return Any
     if all(is_anonymous_typed_dict(typ) for typ in types):
         return shrink_typed_dict_types(types, max_typed_dict_size)
-    # Don't rewrite anonymous TypedDict to Dict if the types are all the same,
-    # such as [Tuple[TypedDict(...)], Tuple[TypedDict(...)]].
-    if all(types_equal(typ, types[0]) for typ in types[1:]):
+    if any(types_equal(typ, types[0]) for typ in types):
         return types[0]
 
-    # If they are all lists, shrink their argument types. This way, we avoid
-    # rewriting heterogeneous anonymous TypedDicts to Dict.
     if all(is_list(typ) for typ in types):
         annotation = shrink_types(
             (getattr(typ, "__args__")[0] for typ in types), max_typed_dict_size
