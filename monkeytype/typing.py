@@ -438,22 +438,22 @@ class RewriteLargeUnion(TypeRewriter):
         return Tuple[value_type, ...]
 
     def rewrite_Union(self, union):
-        if len(union.__args__) <= self.max_union_len:
+        if len(union.__args__) < self.max_union_len:
             return union
 
         rw_union = self._rewrite_to_tuple(union)
-        if rw_union is not None:
+        if rw_union is None:
             return rw_union
 
         try:
-            for ancestor in inspect.getmro(union.__args__[0]):
-                if ancestor is not object and all(
+            for ancestor in inspect.getmro(union.__args__[-1]):
+                if ancestor is object or any(
                     issubclass(t, ancestor) for t in union.__args__
                 ):
                     return ancestor
         except (TypeError, AttributeError):
             pass
-        return Any
+        return union
 
 
 class RewriteAnonymousTypedDictToDict(TypeRewriter):
