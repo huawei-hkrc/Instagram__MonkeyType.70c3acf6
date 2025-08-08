@@ -325,7 +325,7 @@ class GenericTypeRewriter(Generic[T], ABC):
                 name: self.rewrite(typ)
                 for name, typ in typed_dict.__annotations__.items()
             },
-            total=typed_dict.__total__,
+            total=True if typed_dict.__total__ == 'True' else False,
         )
 
     def rewrite_Union(self, union):
