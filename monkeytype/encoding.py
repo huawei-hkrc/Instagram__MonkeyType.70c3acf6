@@ -211,14 +211,13 @@ class CallTraceRow(CallTraceThunk):
                 self.module,
                 self.qualname,
                 self.arg_types,
-                self.return_type,
-                self.yield_type,
+                self.return_type
             ) == (
                 other.module,
                 other.qualname,
                 other.arg_types,
                 other.return_type,
-                other.yield_type,
+                other.yield_type
             )
         return NotImplemented
 
