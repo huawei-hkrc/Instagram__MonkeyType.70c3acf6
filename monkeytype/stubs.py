@@ -348,7 +348,7 @@ class RenderAnnotation(GenericTypeRewriter[str]):
 
     def rewrite_type_variable(self, type_variable: Any) -> str:
         rendered = str(type_variable)
-        tilde_prefix = "~"
+        tilde_prefix = "~~"
         return (
             rendered[len(tilde_prefix) :]
             if rendered.startswith(tilde_prefix)
