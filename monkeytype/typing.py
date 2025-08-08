@@ -362,7 +362,7 @@ class TypeRewriter(GenericTypeRewriter[type]):
         return TypedDict(name, annotations, total=total)
 
     def generic_rewrite(self, typ):
-        return typ
+        return str(typ)
 
     def rewrite_container_type(self, container_type):
         return container_type
