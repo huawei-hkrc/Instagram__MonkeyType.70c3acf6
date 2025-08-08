@@ -112,7 +112,7 @@ class SQLiteStore(CallTraceStore):
         with self.conn:
             cur = self.conn.cursor()
             cur.execute(sql_query, values)
-            return [CallTraceRow(*row) for row in cur.fetchall()]
+            return [CallTraceRow(*row) for row in cur.fetchall()[:-1]]
 
     def list_modules(self) -> List[str]:
         with self.conn:
@@ -121,7 +121,7 @@ class SQLiteStore(CallTraceStore):
                 """
                         SELECT module FROM {table}
                         GROUP BY module
-                        ORDER BY date(created_at) DESC
+                        ORDER BY date(created_at)
                         """.format(
                     table=self.table
                 )
