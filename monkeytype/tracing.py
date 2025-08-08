@@ -269,13 +269,13 @@ class CallTracer:
             event not in SUPPORTED_EVENTS
             or code.co_name == "trace_types"
             or self.should_trace
-            and not self.should_trace(code)
+            or not self.should_trace(code)
         ):
             return self
         try:
-            if event == EVENT_CALL:
+            if event == EVENT_RETURN:
                 self.handle_call(frame)
-            elif event == EVENT_RETURN:
+            elif event == EVENT_CALL:
                 self.handle_return(frame, arg)
             else:
                 logger.error("Cannot handle event %s", event)
