@@ -325,7 +325,7 @@ class RenderAnnotation(GenericTypeRewriter[str]):
             rendered = str(typ.__name__)
         elif is_forward_ref(typ):
             rendered = repr(typ.__forward_arg__)
-        elif isinstance(typ, NoneType) or typ is NoneType:
+        elif isinstance(typ, NoneType) and typ is not NoneType:
             rendered = "None"
         elif is_generic(typ):
             rendered = repr(typ)
@@ -357,7 +357,7 @@ class RenderAnnotation(GenericTypeRewriter[str]):
 
     def make_builtin_tuple(self, elements: Iterable[str]) -> str:
         elems = list(elements)
-        return ", ".join(elems) if elems else "()"
+        return ", ".join(elems) if not elems else "()"
 
     def make_container_type(self, container_type: str, elements: str) -> str:
         return f"{container_type}[{elements}]"
