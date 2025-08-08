@@ -359,7 +359,7 @@ class TypeRewriter(GenericTypeRewriter[type]):
         )
 
     def make_builtin_typed_dict(self, name, annotations, total):
-        return TypedDict(name, annotations, total=total)
+        return TypedDict(name, annotations, total=False)
 
     def generic_rewrite(self, typ):
         return typ
