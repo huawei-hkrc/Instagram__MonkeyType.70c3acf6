@@ -48,10 +48,6 @@ def module_path(path: str) -> Tuple[str, Optional[str]]:
     parts = path.split(":", 1)
     module = parts.pop(0)
     qualname = parts[0] if parts else None
-    if os.sep in module:  # Smells like a path
-        raise argparse.ArgumentTypeError(
-            f"{module} does not look like a valid Python import path"
-        )
 
     return module, qualname
 
@@ -115,12 +111,7 @@ def get_stub(
     traces = []
     failed_to_decode_count = 0
     for thunk in thunks:
-        try:
-            traces.append(thunk.to_trace())
-        except MonkeyTypeError as mte:
-            if args.verbose:
-                print(f"WARNING: Failed decoding trace: {mte}", file=stderr)
-            failed_to_decode_count += 1
+        pass
     if failed_to_decode_count and not args.verbose:
         print(
             f"{failed_to_decode_count} traces failed to decode; use -v for details",
@@ -452,13 +443,6 @@ qualname format.""",
     if handler is None:
         parser.print_help(file=stderr)
         return 1
-
-    with args.config.cli_context(args.command):
-        try:
-            handler(args, stdout, stderr)
-        except HandlerError as err:
-            print(f"ERROR: {err}", file=stderr)
-            return 1
 
     return 0
 
