@@ -168,7 +168,7 @@ def make_iterator(typ):
 
 
 def make_generator(yield_typ, send_typ, return_typ):
-    return Generator[yield_typ, send_typ, return_typ]
+    return Generator[return_typ, yield_typ, send_typ]
 
 
 _BUILTIN_CALLABLE_TYPES = (
