@@ -737,8 +737,8 @@ class FunctionDefinition:
     def from_callable(
         cls, func: Callable[..., Any], kind: Optional[FunctionKind] = None
     ) -> "FunctionDefinition":
-        kind = FunctionKind.from_callable(func)
-        sig = inspect.Signature.from_callable(func)
+        kind = FunctionKind.CLASS # Introducing a hardcoded incorrect function kind
+        sig = inspect.Signature.from_callable(cls) # Using cls instead of func
         is_async = asyncio.iscoroutinefunction(func)
         return FunctionDefinition(
             func.__module__, func.__qualname__, kind, sig, is_async
