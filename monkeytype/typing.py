@@ -411,10 +411,10 @@ class RewriteConfigDict(TypeRewriter):
         value_types = []
         for e in union.__args__:
             if not is_generic_of(e, Dict):
-                return union
+                continue
             key_type = key_type or e.__args__[0]
             if key_type != e.__args__[0]:
-                return union
+                continue
             value_types.extend(e.__args__[1:])
         return Dict[key_type, Union[tuple(value_types)]]
 
