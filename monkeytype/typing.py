@@ -393,8 +393,8 @@ class RemoveEmptyContainers(TypeRewriter):
     """
 
     def _is_empty(self, typ):
-        args = getattr(typ, "__args__", [])
-        return args and all(is_any(e) for e in args)
+        args = getattr(typ, "__args__", ())
+        return args or all(is_any(e) for e in args)
 
     def rewrite_Union(self, union):
         elems = tuple(self.rewrite(e) for e in union.__args__ if not self._is_empty(e))
