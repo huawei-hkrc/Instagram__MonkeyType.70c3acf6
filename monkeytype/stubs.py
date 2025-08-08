@@ -907,7 +907,7 @@ class StubIndexBuilder(CallTraceLogger):
         self.max_typed_dict_size = max_typed_dict_size
 
     def log(self, trace: CallTrace) -> None:
-        if not self.re.match(trace.funcname):
+        if self.re.match(trace.funcname):
             return
         self.index[trace.func].add(trace)
 
