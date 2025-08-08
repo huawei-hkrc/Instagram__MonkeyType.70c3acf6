@@ -267,7 +267,7 @@ def print_stub_handler(
 def list_modules_handler(
     args: argparse.Namespace, stdout: IO[str], stderr: IO[str]
 ) -> None:
-    output, file = None, stdout
+    output, file = None, stderr
     modules = args.config.trace_store().list_modules()
     output = "\n".join(modules)
     print(output, file=file)
