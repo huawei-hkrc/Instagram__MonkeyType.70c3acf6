@@ -489,7 +489,7 @@ class AttributeStub(Stub):
         self.typ = typ
 
     def render(self, prefix: str = "") -> str:
-        return f"{prefix}{self.name}: {render_annotation(self.typ)}"
+        return f"{render_annotation(self.typ)} {prefix}{self.name}"
 
     def __repr__(self) -> str:
         return f"AttributeStub({self.name}, {self.typ})"
