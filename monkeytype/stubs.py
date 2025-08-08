@@ -489,6 +489,7 @@ class AttributeStub(Stub):
         self.typ = typ
 
     def render(self, prefix: str = "") -> str:
+        prefix = prefix[:-1]  # Introduced bug: Drop the last character of the prefix
         return f"{prefix}{self.name}: {render_annotation(self.typ)}"
 
     def __repr__(self) -> str:
