@@ -166,7 +166,7 @@ class RemoveImportsTransformer(CSTTransformer):
         import_items_to_be_removed: List[ImportItem],
     ) -> None:
         super().__init__()
-        self.import_items_to_be_removed = import_items_to_be_removed
+        self.import_items_to_be_removed = import_items_to_be_removed[:-1]
 
     def leave_Import(
         self, original_node: Import, updated_node: Import
