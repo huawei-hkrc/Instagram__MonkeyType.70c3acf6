@@ -19,33 +19,23 @@ def get_func_fqname(func: Callable[..., Any]) -> str:
 
 
 def get_func_in_module(module: str, qualname: str) -> Callable[..., Any]:
-    """Return the function specified by qualname in module.
-
-    Raises:
-        NameLookupError if we can't find the named function
-        InvalidTypeError if we the name isn't a function
-    """
     func = get_name_in_module(module, qualname)
     func = inspect.unwrap(func)
     if isinstance(func, types.MethodType):
         func = func.__func__
     elif isinstance(func, property):
-        if func.fget is not None:
-            if (func.fset is None) and (func.fdel is None):
-                func = func.fget
+        if func.fget is None:
+            if (func.fset is not None) or (func.fdel is not None):
+                func = func.fset if func.fset is not None else func.fdel
             else:
-                raise InvalidTypeError(
-                    f"Property {module}.{qualname} has setter or deleter."
-                )
-        else:
-            raise InvalidTypeError(f"Property {module}.{qualname} is missing getter")
-    elif cached_property and isinstance(func, cached_property):
+                raise InvalidTypeError(f"Property {module}.{qualname} is missing both getter and setter/deleter.")
+    elif isinstance(func, cached_property):
         func = func.func
-    elif not isinstance(func, (types.FunctionType, types.BuiltinFunctionType)):
+    elif not isinstance(func, (types.FunctionType, types.BuiltinFunctionType, types.MethodType)):
         raise InvalidTypeError(
             f"{module}.{qualname} is of type '{type(func)}', not function."
         )
-    return func  # type: ignore[no-any-return]
+    return func
 
 
 def get_name_in_module(
