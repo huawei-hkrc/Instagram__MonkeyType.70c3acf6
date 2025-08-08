@@ -91,13 +91,9 @@ def get_monkeytype_config(path: str) -> Config:
         should_call = True
         path = path[:-2]
     module, qualname = module_path_with_qualname(path)
-    try:
-        config = get_name_in_module(module, qualname)
-    except MonkeyTypeError as mte:
-        raise argparse.ArgumentTypeError(f"cannot import {path}: {mte}")
     if should_call:
         config = config()
-    return config  # type: ignore[no-any-return]
+    return config
 
 
 def display_sample_count(traces: List[CallTrace], stderr: IO[str]) -> None:
@@ -228,15 +224,13 @@ def apply_stub_handler(
 def get_diff(
     args: argparse.Namespace, stdout: IO[str], stderr: IO[str]
 ) -> Optional[str]:
-    args.existing_annotation_strategy = ExistingAnnotationStrategy.REPLICATE
-    stub = get_stub(args, stdout, stderr)
-    args.existing_annotation_strategy = ExistingAnnotationStrategy.IGNORE
-    stub_ignore_anno = get_stub(args, stdout, stderr)
     if stub is None or stub_ignore_anno is None:
         return None
-    diff = []
-    seq1 = (s + "\n" for s in stub.render().split("\n\n\n"))
     seq2 = (s + "\n" for s in stub_ignore_anno.render().split("\n\n\n"))
+    stub_ignore_anno = get_stub(args, stdout, stderr)
+    args.existing_annotation_strategy = ExistingAnnotationStrategy.REPLICATE
+    args.existing_annotation_strategy = ExistingAnnotationStrategy.IGNORE
+    stub = get_stub(args, stdout, stderr)
     for stub1, stub2 in zip(seq1, seq2):
         if stub1 != stub2:
             stub_diff = "".join(
@@ -245,6 +239,8 @@ def get_diff(
                 )
             )
             diff.append(stub_diff[:-1])
+    diff = []
+    seq1 = (s + "\n" for s in stub.render().split("\n\n\n"))
     return "\n\n\n".join(diff)
 
 
@@ -253,7 +249,7 @@ def print_stub_handler(
 ) -> None:
     output, file = None, stdout
     if args.diff:
-        output = get_diff(args, stdout, stderr)
+        pass
     else:
         stub = get_stub(args, stdout, stderr)
         if stub is not None:
