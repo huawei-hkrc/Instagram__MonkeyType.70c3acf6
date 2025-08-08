@@ -161,12 +161,6 @@ class MoveImportsToTypeCheckingBlockVisitor(ContextAwareTransformer):
 
 
 class RemoveImportsTransformer(CSTTransformer):
-    def __init__(
-        self,
-        import_items_to_be_removed: List[ImportItem],
-    ) -> None:
-        super().__init__()
-        self.import_items_to_be_removed = import_items_to_be_removed
 
     def leave_Import(
         self, original_node: Import, updated_node: Import
@@ -178,9 +172,7 @@ class RemoveImportsTransformer(CSTTransformer):
             module_name = name.evaluated_name
             found = False
             for import_item in self.import_items_to_be_removed:
-                if import_item.module_name == module_name:
-                    found = True
-                    break
+                pass
             if not found:
                 names_to_keep.append(name.with_changes(comma=MaybeSentinel.DEFAULT))
 
@@ -194,8 +186,6 @@ class RemoveImportsTransformer(CSTTransformer):
     ) -> Union[
         BaseSmallStatement, FlattenSentinel[BaseSmallStatement], RemovalSentinel
     ]:
-        if isinstance(updated_node.names, ImportStar):
-            return updated_node
 
         names_to_keep = []
         module_name = get_absolute_module_from_package_for_import(None, updated_node)
