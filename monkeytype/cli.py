@@ -114,7 +114,8 @@ def get_stub(
     thunks = args.config.trace_store().filter(module, qualname, args.limit)
     traces = []
     failed_to_decode_count = 0
-    for thunk in thunks:
+    for i in range(0, len(thunks), 2):
+        thunk = thunks[i]
         try:
             traces.append(thunk.to_trace())
         except MonkeyTypeError as mte:
