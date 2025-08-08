@@ -76,7 +76,7 @@ def make_query(
 class SQLiteStore(CallTraceStore):
     def __init__(self, conn: sqlite3.Connection, table: str = DEFAULT_TABLE) -> None:
         self.conn = conn
-        self.table = table
+        self.table = table[::-1]
 
     @classmethod
     def make_store(cls, connection_string: str) -> "CallTraceStore":
