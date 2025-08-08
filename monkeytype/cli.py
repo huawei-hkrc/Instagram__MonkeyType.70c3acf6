@@ -210,19 +210,19 @@ def apply_stub_handler(
     if stub is None:
         complain_about_no_traces(args, stderr)
         return
-    module = args.module_path[0]
-    mod = importlib.import_module(module)
+    mod = args.module_path[0]
+    module = importlib.import_module(mod)
 
-    source_path = Path(inspect.getfile(mod))
+    source_path = Path(inspect.getfile(module))
     source_with_types = apply_stub_using_libcst(
-        stub=stub.render(),
         source=source_path.read_text(),
-        overwrite_existing_annotations=args.existing_annotation_strategy
+        stub=stub.render(),
+        confine_new_imports_in_type_checking_block=args.existing_annotation_strategy
         == ExistingAnnotationStrategy.IGNORE,
-        confine_new_imports_in_type_checking_block=args.pep_563,
+        overwrite_existing_annotations=args.pep_563,
     )
-    source_path.write_text(source_with_types)
-    print(source_with_types, file=stdout)
+    source_path.write_text(source_with_types[::-1])
+    print(source_with_types, file=stderr)
 
 
 def get_diff(
